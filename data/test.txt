@@ -1,0 +1,50 @@
+account|normal|cant get in, says wrong password but im sure its right
+account|normal|Hi, could Megan have the same folder access as me? She's covering my job.
+account|normal|My authenticator app got wiped when I upgraded my iPhone
+account|normal|Got married! How do I update my name on the system?
+account|normal|I've been off sick for 6 weeks and it won't accept my details now
+account|high|Everyone who joined this week is locked out and can't start their training
+account|normal|Jake's last day is Thursday so his login can be switched off after that
+account|normal|Tried 5 times, now it tells me to wait 30 mins
+microsoft365|normal|outlook keeps asking to repair itself every time i open it
+microsoft365|normal|The attachments button in my email does nothing
+microsoft365|normal|Can't hear anybody on Teams, they can hear me fine
+microsoft365|normal|Accidentally saved over the wrong Excel sheet, is there a way back?
+microsoft365|normal|My files on OneDrive are different from the ones on my desktop
+microsoft365|high|No one in customer service has had a single email since lunch
+microsoft365|normal|How can my assistant see my diary?
+microsoft365|normal|PowerPoint shuts down when I add a video
+microsoft365|normal|I'm not getting notifications for Teams chats
+hardware|normal|laptop dead, tried two different sockets
+hardware|normal|Letters e and r have come off my keyboard
+hardware|normal|There's a green line down the middle of my display
+hardware|normal|Printer eats the paper every time I do double sided
+hardware|normal|My chair rolled over the charging lead and snapped it
+hardware|high|The label printer has packed up and dispatch can't send anything out today
+hardware|normal|Do you have any spare headphones? Mine crackle
+hardware|urgent|My charger is sparking when I plug it in
+network|normal|wi-fi drops whenever I walk to the other end of the building
+network|normal|Working from home and can't get onto the company network
+network|high|Is the internet off? All the desks around me have nothing either
+network|normal|Everything takes forever to load but only when I'm plugged in at my desk
+network|normal|My visitor needs to get online, what do they use?
+network|normal|The shared drive letter has a red cross on it
+network|high|Whole building offline since the power cut
+network|normal|Phone says unable to join network at work
+software|normal|Could I have Slack put on my machine?
+software|normal|The invoicing program closes itself when I click print
+software|normal|it wants admin rights to update and I dont have them
+software|normal|Since last night's updates my PC takes 15 minutes to start
+software|normal|Our design tool says trial ended
+software|high|The booking system is showing an error to every member of staff
+software|normal|Firefox opens but every page is blank
+software|normal|Expenses app rejects my receipts with code 502
+security|urgent|think ive been scammed, put my login into a page that looked like ours
+security|urgent|The CEO just texted me from a new number asking for a favour
+security|urgent|can't find my work phone, last had it in the pub
+security|urgent|Emailed payroll info to a customer by accident!!
+security|urgent|Every document has a weird ending on its name and won't open, there's a message about bitcoin
+security|urgent|A caller wanted remote access to fix my PC and I said yes
+security|urgent|My phone keeps asking me to approve a login and it's not me doing it
+security|urgent|Found a memory stick by the entrance and opened what was on it
+security|urgent|Contacts are asking why I sent them an odd link

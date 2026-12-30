@@ -1,0 +1,50 @@
+account|normal|Locked myself out again, sorry! Can someone let me back in?
+account|normal|Our work experience student starts Wednesday and will need to sign in
+account|normal|I moved from sales to purchasing and still can't see the purchasing folder
+account|normal|The code on my phone never matches what the sign-in page wants
+account|normal|Password reset email isn't coming through
+account|normal|Can Dev's access be taken away, he finished on Tuesday
+account|high|The night shift all got signed out and none of them can get back in
+account|normal|It wants me to pick a new password but turns down every one I try
+microsoft365|normal|my inbox stopped loading halfway through this morning
+microsoft365|normal|Teams rings on my phone but never on my laptop
+microsoft365|normal|How do I get a read receipt on an email?
+microsoft365|normal|My spreadsheet says it's locked for editing by me
+microsoft365|normal|I've lost the folder I made in Outlook last month
+microsoft365|normal|Word keeps changing everything to American spelling
+microsoft365|high|The shared inbox for enquiries has disappeared for all of us
+microsoft365|normal|Can't book the training room in my calendar
+microsoft365|normal|OneDrive says I'm out of space
+hardware|normal|Half my screen is flickering
+hardware|normal|Space bar is stuck down
+hardware|normal|Printer by the kitchen keeps saying offline but the lights are on
+hardware|normal|Dropped my laptop and now the hinge is loose
+hardware|normal|My monitor won't wake up after lunch
+hardware|high|The card reader on the front counter is broken so no customers can pay
+hardware|normal|Could I get a bigger mouse, my wrist hurts
+hardware|urgent|My extension lead is melting under the desk
+network|normal|I keep losing signal in the basement store room
+network|normal|VPN asks me to sign in, spins, then gives up
+network|normal|Can't open anything on the shared drive since I moved desks
+network|high|Half the building has no connection this morning
+network|normal|My laptop won't pick up the office wifi but my phone does
+network|normal|Downloads crawl along after about 3pm every day
+network|high|Our branch can't reach head office's server at all
+network|normal|Is there wifi in the new meeting pod?
+software|normal|The holiday booking app logs me out every time I press submit
+software|normal|Need Visio for a process map, how do I get it?
+software|normal|My PC restarts itself to install updates in the middle of meetings
+software|normal|The barcode program can't find its database
+software|normal|Edge keeps opening twenty tabs when I start it
+software|normal|The HR app is asking for a product key
+software|high|Nobody in the warehouse can open the stock program since the update
+software|normal|Can you roll back the last version of our CAD tool? It's full of bugs
+security|urgent|I got an email saying my parcel is held and I filled in my card details
+security|urgent|my handbag was taken at the gym with my work phone in it
+security|urgent|Somebody has been reading my emails, messages show as opened before I see them
+security|urgent|I've just sent a client's passport scan to the wrong Sarah
+security|urgent|A window popped up saying pay in 48 hours or lose your files
+security|urgent|An engineer nobody booked is asking for the comms room key
+security|urgent|I used the same password on a site that got hacked
+security|urgent|There's a login on my account from a city I've never been to
+security|urgent|The finance director emailed asking for an urgent transfer but the address looks odd

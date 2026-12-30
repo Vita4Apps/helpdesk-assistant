@@ -1,0 +1,150 @@
+account|normal|I've forgotten my password and can't log in this morning.
+account|normal|My account is locked after too many tries. Can you unlock it please?
+account|normal|I got a new phone and the authenticator codes are still going to the old one.
+account|normal|New starter on Monday, please set up a login for Priya in sales.
+account|normal|It says my password has expired but there's no option to change it.
+account|normal|Can you give me access to the finance shared folder? My manager has agreed.
+account|normal|My username has my old surname, can it be changed?
+account|normal|The sign-in code never arrives by text.
+account|normal|I reset my password yesterday and now it says incorrect again.
+account|normal|Tom left on Friday, please close his account.
+account|normal|I can't sign in to my laptop, it says the user name or password is wrong.
+account|normal|Please add me to the marketing group so I can see their files.
+account|normal|I'm back from maternity leave and my login doesn't work any more.
+account|normal|Need permission to open the HR folder, says access denied.
+account|normal|My login keeps asking me to verify my identity every ten minutes.
+account|high|None of the new starters can log in and their induction is now.
+account|high|The whole accounts team has been locked out of their logins since 9.
+account|normal|How do I change my password? I want a stronger one.
+account|normal|I typed my PIN wrong and now it's blocked.
+account|normal|Can my temp have a login until the end of March?
+account|normal|I lost my backup codes for two step sign in, can you make new ones.
+account|normal|My profile isn't loading, it signs me in as a temporary user.
+account|high|Three of us in reception have expired passwords and can't get in to start work.
+account|normal|Please remove my access to the old projects folder, I don't need it.
+account|normal|Self service password reset says I'm not registered.
+microsoft365|normal|Outlook won't open since the update, it just shows the logo.
+microsoft365|normal|I can't find an email I know I got last week.
+microsoft365|normal|My Teams microphone isn't picking me up in meetings.
+microsoft365|normal|Excel keeps freezing when I open the budget spreadsheet.
+microsoft365|normal|OneDrive has a red cross and isn't syncing my files.
+microsoft365|normal|How do I set an out of office reply?
+microsoft365|normal|My calendar isn't showing the shared meeting room.
+microsoft365|normal|Word crashed and I lost my document, can it be recovered?
+microsoft365|normal|My mailbox is full and I can't send emails.
+microsoft365|normal|Can't share my screen in Teams, the button is greyed out.
+microsoft365|normal|I deleted a SharePoint file by accident, can you restore it?
+microsoft365|normal|Emails are stuck in my outbox.
+microsoft365|high|Nobody in the office is getting any emails in Outlook today.
+microsoft365|high|Teams is down for our whole department and we have a client call.
+microsoft365|normal|My email signature disappeared.
+microsoft365|normal|Someone sent me a PowerPoint and the fonts are all wrong.
+microsoft365|normal|Can you set up a shared mailbox for the events team?
+microsoft365|normal|Excel formulas have stopped updating on their own.
+microsoft365|normal|I get no sound from other people in a Teams call.
+microsoft365|normal|My meeting invites are showing at the wrong time.
+microsoft365|normal|I need to recover an older version of a Word document in SharePoint.
+microsoft365|normal|Outlook on my phone stopped getting new emails.
+microsoft365|normal|How do I share a OneDrive folder with somebody outside the company?
+microsoft365|high|All of the sales team's shared calendars have vanished.
+microsoft365|normal|Search in Outlook returns nothing at all.
+hardware|normal|My laptop won't turn on, even when it's plugged in.
+hardware|normal|The printer on the second floor has a paper jam I can't clear.
+hardware|normal|One of my two monitors has gone black.
+hardware|normal|I spilt tea on my keyboard and some keys don't work.
+hardware|normal|My mouse keeps disconnecting.
+hardware|normal|Laptop battery only lasts about twenty minutes.
+hardware|normal|The screen on my laptop is cracked.
+hardware|normal|Can I have a docking station for my desk please?
+hardware|normal|My headset only works in one ear.
+hardware|normal|Printer is printing faint lines down every page.
+hardware|normal|The fan in my computer is really loud and it gets hot.
+hardware|normal|My webcam shows a black picture.
+hardware|high|The only printer in the warehouse is broken and nobody can print labels.
+hardware|normal|The USB port on the left side is loose.
+hardware|normal|My laptop charger has stopped working, I need a new one.
+hardware|high|The meeting room projector is dead and the board meeting starts in an hour.
+hardware|normal|My desk phone has no dial tone.
+hardware|normal|Computer beeps three times and won't start up.
+hardware|normal|Toner is low on the printer near finance.
+hardware|normal|The touchpad on my laptop jumps around.
+hardware|urgent|My laptop battery has swollen up and the case is bulging.
+hardware|urgent|There's a burning smell coming from my computer.
+hardware|normal|Need a second monitor for working from home.
+hardware|normal|Scanner says cover open but it is shut.
+hardware|high|Both of the till screens at the front desk have died and we can't serve anyone.
+network|normal|My wifi keeps dropping every few minutes.
+network|normal|I can't connect to the VPN from home.
+network|high|Nobody upstairs has any internet.
+network|normal|The internet is really slow at my desk today.
+network|normal|My laptop can see the wifi but says no internet.
+network|normal|The network cable at my new desk doesn't seem to work.
+network|normal|VPN connects then disconnects after a minute.
+network|high|The whole office has lost connection, nothing loads.
+network|normal|I can't reach the shared drive when I'm working from home.
+network|normal|What's the guest wifi for visitors?
+network|normal|My phone won't join the office wifi.
+network|normal|Web pages time out but only on my computer.
+network|high|The network is down in the warehouse and scanners can't connect.
+network|normal|Weak wifi signal in meeting room four.
+network|normal|VPN says the server isn't responding.
+network|normal|The S drive has gone missing from my computer.
+network|high|None of us can get to the server this morning.
+network|normal|I get connected with limited access on wifi.
+network|normal|Remote desktop can't find my work computer.
+network|normal|My video calls break up because the connection is bad.
+network|normal|Can you add an extra network point by the window?
+network|high|All of the phones and computers on our floor have gone offline.
+network|normal|Wifi works in the kitchen but not at my desk.
+network|normal|Mapped drives don't come back after I restart.
+network|normal|It says DNS server not found when I open any website.
+software|normal|Can you install Adobe Acrobat on my laptop?
+software|normal|The stock system gives an error when I press save.
+software|normal|Chrome crashes every time I open it.
+software|normal|I need a licence for the design program.
+software|normal|Windows update has been stuck at 30 percent for hours.
+software|normal|The payroll app says it needs updating but I'm not allowed to.
+software|normal|My computer is very slow after the latest Windows update.
+software|normal|The booking program won't load past the welcome page.
+software|normal|Please could I have Photoshop for a project?
+software|normal|I get a blue screen when I open the CAD software.
+software|high|The till system has crashed for everyone.
+software|normal|My browser has lost all of my bookmarks.
+software|normal|The app says my licence has run out.
+software|normal|A program I need asks for an administrator to install it.
+software|normal|The timesheet app won't accept my hours.
+software|high|The customer database is throwing errors for the whole team.
+software|normal|Can we get the newest version of the accounts package?
+software|normal|PDF files open in the wrong program.
+software|normal|The app is in German and I can't change the language.
+software|normal|Zoom isn't installed on my new laptop.
+software|normal|An error box pops up about a missing file when Windows starts.
+software|high|Nobody can open the orders system and deliveries are waiting.
+software|normal|Reports from the CRM come out blank.
+software|normal|How do I uninstall a program I don't use?
+software|normal|The website editor logs an error and closes itself.
+security|urgent|I clicked a link in an email and typed in my password.
+security|urgent|I got a strange email from the boss asking me to buy gift cards.
+security|urgent|My files have all been renamed and there's a note asking for money.
+security|urgent|I left my work laptop on the train.
+security|urgent|People say they are getting spam emails from me that I didn't send.
+security|urgent|A pop-up says my computer has a virus and to call a number.
+security|urgent|Someone rang saying they were from Microsoft and I let them on my computer.
+security|urgent|I think this email is phishing, it wants me to confirm my bank details.
+security|urgent|I sent a spreadsheet of customer details to the wrong person.
+security|urgent|My mouse is moving by itself and opening things.
+security|urgent|I had a sign-in alert from Russia and it wasn't me.
+security|urgent|I plugged in a USB stick I found in the car park.
+security|urgent|My work phone was stolen last night.
+security|urgent|I opened an attachment called invoice and nothing happened, now I'm worried.
+security|urgent|There's a man I don't know plugging something in to the server room.
+security|urgent|I keep getting approval requests on my phone that I didn't ask for.
+security|urgent|A supplier emailed to say their bank details changed, is it real?
+security|urgent|The antivirus has found a trojan on my laptop.
+security|urgent|My password was in a list of leaked passwords.
+security|urgent|I approved a login on my phone by mistake, I wasn't signing in.
+security|urgent|I gave my password to a colleague who isn't allowed that system.
+security|urgent|The website I use for work looks fake and asked for my card number.
+security|urgent|There's a rule in my mailbox forwarding emails to an address I don't know.
+security|urgent|Lost my bag with my laptop and security pass in it.
+security|urgent|I think I've been hacked, my settings keep changing.
