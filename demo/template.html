@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helpdesk Assistant</title>
+<meta name="description" content="Sorts IT support tickets, spots security problems and drafts a first reply for a person to approve.">
+<style>
+:root{--chassis:#dfe6e4;--sheet:#f8faf9;--ink:#14282b;--soft:#4a5f61;--rack:#1d3338;--rack-line:#36535a;--alert:#b3261e;
+--account:#e0a100;--microsoft365:#2f7de1;--hardware:#8d9aa0;--network:#17a673;--software:#a565d6;--security:#e5484d;--unsure:#f4f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chassis);color:var(--ink);font:1.0625rem/1.55 "Avenir Next","Segoe UI",Candara,sans-serif}
+main,footer{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1{font-size:clamp(2.1rem,5.4vw,3.5rem);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin:0;max-width:17ch}
+h2{font-size:1.6rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .75rem}
+h3{font-size:1.0625rem;margin:0 0 .35rem}
+p{max-width:66ch;margin:0 0 1rem}
+.intro{padding:3.25rem 0 2rem}.intro p{margin-top:1.1rem;font-size:1.2rem;color:var(--soft)}
+.desk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 8.5rem minmax(16rem,21rem);align-items:start}
+.ticket{background:var(--sheet);border-radius:3px;padding:1.35rem}
+label{display:block;font-weight:600;margin-bottom:.5rem}
+textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid #9fb2b1;border-radius:3px;padding:.75rem;resize:vertical}
+#quote{font-size:1.45rem;line-height:1.3;min-height:3.9em;margin:0 0 .5rem}#verdict{margin:0}#verdict.wrong{color:var(--alert);font-weight:600}
+#ticket{min-height:7.5rem;font-size:1.2rem;line-height:1.4}
+button{font:inherit;cursor:pointer}
+.main-button{background:var(--ink);color:#fff;border:0;border-radius:3px;padding:.65rem 1.2rem;font-weight:600;margin-top:.75rem}
+.main-button:hover{background:#25474c}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.samples{margin:1.25rem 0 0;padding:0;list-style:none}
+.samples li+li{border-top:1px solid #d5dedc}
+.samples button{background:none;border:0;padding:.55rem 0;text-align:left;width:100%;color:var(--ink)}
+.samples button:hover{text-decoration:underline;text-underline-offset:3px}
+.rack{background:var(--rack);color:#fff;border-radius:6px;padding:.6rem .9rem}
+.port{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.8rem;align-items:center;min-height:3.45rem}
+.port+.port{border-top:1px solid var(--rack-line)}
+.socket{width:2.4rem;height:1.75rem;border:3px solid var(--c);border-radius:3px;background:#0d1b1e;position:relative}
+.port.live .socket{background:var(--c)}
+.port.live strong{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:5px}
+.port strong{font-weight:600}.port span{font-variant-numeric:tabular-nums;color:#c4d3d2}
+svg#cable{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#cable path{fill:none;stroke-linecap:round}
+.outcome{background:var(--sheet);border-radius:3px;margin-top:1.5rem;padding:1.35rem;border-left:.6rem solid var(--c,#9fb2b1)}
+.outcome h2{margin-bottom:.35rem}
+.level{font-weight:700}.level.urgent{color:var(--alert)}
+#draft{min-height:7rem}
+section{padding:3.25rem 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--sheet)}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid #d5dedc;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.chosen{font-weight:700;background:#eaf3ee}
+caption{text-align:left;padding:0 0 .7rem;color:var(--soft)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+ul.plain{padding-left:1.1rem;margin:0 0 1rem}ul.plain li{margin-bottom:.5rem;max-width:62ch}
+footer{padding-top:3rem;padding-bottom:3rem;color:var(--soft)}
+@media(max-width:54rem){.desk{grid-template-columns:1fr;gap:1.25rem}#cable{display:none}.pair{grid-template-columns:1fr;gap:1.5rem}}
+@media(prefers-reduced-motion:no-preference){#cable path{transition:stroke-dashoffset .45s ease-out}}
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+<h1>Sorts IT tickets and flags the risky ones</h1>
+<p>An AI helpdesk assistant that sorts each problem, looks out for security risks and drafts a first reply. A person always has the final say.</p>
+</header>
+
+<div class="desk" id="desk">
+<div class="ticket" id="ticket-card">
+<div id="recorded"><h2 id="quote"></h2><p id="verdict"></p><button class="main-button" id="next">Show another ticket</button></div>
+<form id="live" hidden><label for="ticket">What's the problem?</label><textarea id="ticket" maxlength="600"></textarea><button class="main-button" id="sort">Sort this ticket</button></form>
+<ul class="samples" id="samples" aria-label="Tickets to try"></ul>
+</div>
+<div></div>
+<div class="rack" id="rack"></div>
+<svg id="cable" aria-hidden="true"><path id="c1"/><path id="c2"/></svg>
+</div>
+
+<div class="outcome" id="outcome" aria-live="polite">
+<h2 id="o-title"></h2>
+<p id="o-why"></p>
+<div id="o-draft"><label for="draft">Draft reply, ready to edit</label><textarea id="draft"></textarea>
+<button class="main-button" id="approve">Approve reply</button><p id="approved" role="status"></p></div>
+</div>
+
+<section>
+<h2>How well it works</h2>
+<div class="scroll"><table id="results"></table></div>
+<p id="tricks" style="margin-top:1.1rem"></p>
+<p id="lesson"></p>
+</section>
+
+<section class="pair">
+<div><h2>Where it still goes wrong</h2><ul class="plain" id="mistakes"></ul></div>
+<div><h2>What keeps it safe</h2><ul class="plain">
+<li>Anything it flags as a security risk goes to a person, with no draft reply.</li>
+<li>The safety checks are ordinary code, so a ticket can't talk them out of working.</li>
+<li>If the AI and the keyword rules disagree, it asks a person instead of guessing.</li>
+<li>The AI runs on the computer itself, so tickets aren't sent to another company.</li>
+</ul></div>
+</section>
+
+<section>
+<h2>About this project</h2>
+<p>I worked in first-line IT support in 2025, and this personal project is based on that kind of work. Every ticket is made up, and it hasn't been used by a real helpdesk.</p>
+<p>I built it with Claude, an AI assistant, which wrote most of the code and the example tickets. It's written in Python and uses the AI model built into Macs.</p>
+</section>
+</main>
+<footer>The tickets are made up and the test is small, so expect lower scores on real ones.</footer>
+<script>
+const DATA = /*DATA*/;
+const NAMES = {account:"Account and login",microsoft365:"Microsoft 365",hardware:"Hardware",network:"Network",software:"Software",security:"Security",unsure:"Not sure"};
+const LIVE = /*LIVE*/false;
+const TYPES = ["account","microsoft365","hardware","network","software","security","unsure"];
+const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag); if(text!==undefined) e.textContent=text; return e;};
+let current=null, place=0;
+for (const c of TYPES){
+  const row=make("div"); row.className="port"; row.id="port-"+c; row.style.setProperty("--c",`var(--${c})`);
+  const s=make("div"); s.className="socket"; row.append(s,make("strong",c==="unsure"?"Ask a person":NAMES[c]),make("span")); $("rack").append(row);
+}
+function drawCable(){
+  if(!current) return;
+  const d=$("desk").getBoundingClientRect(), t=$("ticket-card").getBoundingClientRect(), s=document.querySelector("#port-"+current.category+" .socket").getBoundingClientRect();
+  const x1=t.right-d.left, y1=70, x2=s.left-d.left+4, y2=s.top-d.top+s.height/2, m=(x1+x2)/2;
+  for (const [id,colour,width] of [["c1","#14282b",13],["c2",`var(--${current.category})`,8]]){
+    const p=$(id); p.setAttribute("d",`M${x1} ${y1} C${m} ${y1+50} ${m} ${y2+50} ${x2} ${y2}`); p.style.stroke=colour; p.style.strokeWidth=width; p.style.strokeDasharray="none";
+  }
+}
+function show(answer){
+  current=answer; $("outcome").hidden=false; $("outcome").style.setProperty("--c",`var(--${answer.category})`);
+  for (const c of TYPES){
+    const who=[]; if(answer.ai_says===c) who.push("AI"); if(answer.rules_say===c) who.push("Rules");
+    document.querySelector("#port-"+c+" span").textContent=who.join(" and ");
+    $("port-"+c).classList.toggle("live",c===answer.category);
+  }
+  const l=make("span",answer.urgency==="urgent"?"urgent":answer.urgency+" priority"); l.className="level "+answer.urgency;
+  $("o-title").textContent=(answer.category==="unsure"?"Not sure":NAMES[answer.category])+", "; $("o-title").append(l);
+  $("o-why").textContent=answer.why+(answer.needs_person?" There's no draft reply, because a person should answer this one themselves.":"");
+  $("o-draft").hidden=!answer.draft; $("draft").value=answer.draft||""; $("approved").textContent="";
+  drawCable();
+  for (const id of ["c1","c2"]){ const p=$(id),n=p.getTotalLength(); p.style.transition="none"; p.style.strokeDasharray=n; p.style.strokeDashoffset=n; p.getBoundingClientRect(); p.style.transition=""; p.style.strokeDashoffset=0; }
+  clearTimeout(show.timer); show.timer=setTimeout(()=>{ for (const id of ["c1","c2"]){ $(id).style.transition="none"; $(id).style.strokeDashoffset=0; } },600);
+}
+function showRecorded(i){
+  place=i; const t=DATA.tickets[i]; $("quote").textContent=t.text;
+  const right=t.answer.category===t.category, v=$("verdict");
+  v.textContent=right?"It got this one right.":t.answer.category==="unsure"?`It asked a person. The right answer was ${NAMES[t.category]}.`:`It got this one wrong. The right answer was ${NAMES[t.category]}.`;
+  v.className=right||t.answer.category==="unsure"?"":"wrong"; show(t.answer);
+}
+async function sortLive(){
+  const text=$("ticket").value.trim(); $("outcome").hidden=false;
+  if(!text){ $("o-title").textContent="Type a problem first"; $("o-why").textContent="Or choose one of the examples."; $("o-draft").hidden=true; return; }
+  $("sort").disabled=true; $("sort").textContent="Sorting\u2026";
+  try { const reply=await fetch("/sort",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})}); if(!reply.ok) throw 0; show(await reply.json()); }
+  catch { $("o-title").textContent="The ticket wasn't sorted"; $("o-why").textContent="Check that app.py is still running, then try again."; $("o-draft").hidden=true; }
+  $("sort").disabled=false; $("sort").textContent="Sort this ticket";
+}
+for (const i of DATA.samples){
+  const li=make("li"), b=make("button",DATA.tickets[i].text); b.type="button";
+  b.onclick=()=>{ if(LIVE){ $("ticket").value=DATA.tickets[i].text; sortLive(); } else showRecorded(i); };
+  li.append(b); $("samples").append(li);
+}
+$("next").onclick=()=>showRecorded((place+1)%DATA.tickets.length);
+$("live").onsubmit=e=>{ e.preventDefault(); sortLive(); };
+$("approve").onclick=()=>{ $("approved").textContent="Reply approved. This is a demo, so nothing was sent."; };
+addEventListener("resize",drawCable);
+const WAYS=[["keyword rules","Keyword rules"],["own trained model","Small model trained on 150 tickets"],["Apple AI","Mac's AI alone"],["Claude","Claude alone"],["full assistant","Finished assistant"]];
+const table=$("results"); table.append(make("caption","Each approach sorted the same 50 new tickets, written after the assistant was finished."));
+const head=make("tr"); for (const h of ["Approach","Sorted correctly","Wrong","Not sure","Security problems caught","False alarms"]){ const th=make("th",h); th.scope="col"; head.append(th);} table.append(head);
+for (const [k,n] of WAYS){ const r=DATA.results[k]; if(!r) continue; const tr=make("tr"); if(k==="full assistant") tr.className="chosen"; const th=make("th",n); th.scope="row"; tr.append(th);
+  for (const v of [`${r.right_type} of ${r.tickets}`,r.wrong_type,r.not_sure,`${r.security_caught} of ${r.security_tickets}`,r.false_alarms]){ const td=make("td",String(v)); td.className="n"; tr.append(td);} table.append(tr); }
+$("tricks").textContent=DATA.trickText; $("lesson").textContent=DATA.lesson;
+for (const m of DATA.mistakes) $("mistakes").append(make("li",m));
+if (LIVE){ $("recorded").hidden=true; $("live").hidden=false; $("outcome").hidden=true; } else showRecorded(DATA.samples[0]);
+</script>
+</body>
+</html>
